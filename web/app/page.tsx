@@ -7,7 +7,7 @@ import { EXAMPLES } from '@/lib/examples';
 import { readDraft, saveDraft, saveProfile, startOver, useSavedProfile } from '@/lib/useProfile';
 import { LANGUAGES } from '@/lib/language';
 import type { Equipment, Insurance, Profile } from '@/lib/types';
-import { Card, MESSAGES, NumberInput, Shell, button, buttonGhost, input, label, money, useRotating } from '@/components/ui';
+import { AiKeyField, Card, MESSAGES, NumberInput, Shell, button, buttonGhost, input, label, money, useRotating } from '@/components/ui';
 import { IconArrowRight, IconArrowUp, IconCake, IconCamera, IconCar, IconUpload, IconWrench, IconX } from '@/components/icons';
 
 const EXAMPLE_ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
@@ -209,6 +209,10 @@ export default function OnboardingPage() {
             </button>
           </div>
         </form>
+
+        <div className="mt-3 px-1">
+          <AiKeyField />
+        </div>
 
         <section className="rise mt-10">
           <h2 className="mb-3 text-[13px] font-semibold text-ink-2">Or start from an example</h2>

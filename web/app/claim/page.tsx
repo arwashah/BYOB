@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { api } from '@/lib/api';
 import { useLive } from '@/lib/useLive';
 import { useProfile } from '@/lib/useProfile';
+import { demoKeyFor, loadSamplePolicy } from '@/lib/demo';
 import { textDir } from '@/lib/language';
 import type { ClaimPlan, ClaimResult, Insurance, PlanStep } from '@/lib/types';
 import { Card, Loading, MESSAGES, NumberInput, Page, button, buttonGhost, input, label, money } from '@/components/ui';
@@ -271,6 +272,21 @@ export default function ClaimPage() {
               Snap a photo of your policy
               <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => pickFile(e.target.files?.[0])} />
             </label>
+            {demoKeyFor(profile) && !policy && (
+              <button
+                onClick={async () => {
+                  try {
+                    pickFile(await loadSamplePolicy());
+                  } catch (err) {
+                    console.warn('Sample policy failed to load:', err);
+                  }
+                }}
+                className={`${buttonGhost} mt-3 w-full`}
+              >
+                <IconUpload width={18} height={18} />
+                No policy handy? Try the sample bakery policy
+              </button>
+            )}
             <button onClick={read} disabled={!policy || loading} className={`${button} mt-5 w-full`}>
               {loading ? 'Reading your policy…' : 'Read my policy'}
               {!loading && <IconArrowRight width={18} height={18} />}

@@ -19,11 +19,12 @@ import json
 import os
 import re
 import time
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
@@ -60,10 +61,35 @@ for module in (pool, nudge, claim_plan):
 
 _client = None
 
+# Bring your own key: a visitor can send their own Gemini key in the X-Gemini-Key
+# header (the site's "Use your own Gemini API key" box). It's used for that request
+# only and never stored or logged. Without it, the server's GEMINI_API_KEY is used.
+USER_KEY: ContextVar[str] = ContextVar("user_gemini_key", default="")
+_visitor_client: ContextVar = ContextVar("visitor_gemini_client", default=None)  # one per request
+
+
+@app.middleware("http")
+async def user_key(request: Request, call_next):
+    token = USER_KEY.set(request.headers.get("x-gemini-key", "").strip()[:200])
+    client_token = _visitor_client.set(None)
+    try:
+        return await call_next(request)
+    finally:
+        USER_KEY.reset(token)
+        _visitor_client.reset(client_token)
+
 
 def gemini():
     """Create the Gemini client the first time it's needed, so /pool etc. work without a key."""
     global _client
+    visitor_key = USER_KEY.get()
+    if visitor_key:
+        client = _visitor_client.get()
+        if client is None:
+            from google import genai
+            client = genai.Client(api_key=visitor_key)
+            _visitor_client.set(client)  # kept for this request only, then dropped
+        return client
     if _client is None:
         key = os.getenv("GEMINI_API_KEY")
         if not key or key.startswith("paste"):
@@ -190,6 +216,7 @@ def ask_gemini(contents, schema):
                     continue
                 if any(sign.lower() in text.lower() for sign in NETWORK_SIGNS):
                     _client = None  # throw away the broken connection, make a fresh one
+                    _visitor_client.set(None)
                     print(f"Connection to Gemini dropped, reconnecting... ({text[:80]})")
                     continue
                 if "404" in text or "NOT_FOUND" in text:
@@ -200,6 +227,9 @@ def ask_gemini(contents, schema):
                     hit_quota.append(model)
                     print(f"Free Gemini limit reached on {model}, trying another model...")
                     break
+                if "API_KEY_INVALID" in text or "API key not valid" in text:
+                    who = "Your" if USER_KEY.get() else "The server's"
+                    raise HTTPException(401, f"{who} Gemini API key was rejected. Check it in Google AI Studio.")
                 if not any(sign in text for sign in BUSY_SIGNS):
                     # not a "busy" error (bad key, unreadable file...): retrying won't help
                     raise HTTPException(502, f"Gemini call failed ({model}): {err}")
@@ -212,7 +242,8 @@ def ask_gemini(contents, schema):
     if hit_quota:
         raise HTTPException(429, "Free Gemini limit reached on " + ", ".join(hit_quota) +
                             ". Per-minute limits reset in about a minute; daily limits reset at midnight "
-                            "Pacific time. Use another key or enable billing in AI Studio.")
+                            "Pacific time. Use another key (the site's \"Use your own Gemini API key\" box) "
+                            "or enable billing in AI Studio.")
     raise HTTPException(503, f"Gemini is busy right now, try again in a minute: {last_err}")
 
 
@@ -614,4 +645,4 @@ def home():
 
 @app.get("/health")
 def health():
-    return {"ok": True, "model": MODEL, "key_set": bool(os.getenv("GEMINI_API_KEY"))}
+    return {"ok": True, "model": MODEL, "key_set": bool(os.getenv("GEMINI_API_KEY")), "own_keys": True}

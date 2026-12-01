@@ -41,6 +41,8 @@ import {
   type RawPoolRequest,
   type RawWhatIf,
 } from "./adapters";
+import { demoClaim, demoForecast, demoGaps, demoPause } from "./demo";
+import { aiKeyHeaders } from "./aiKey";
 
 // The live AI server. Used when NEXT_PUBLIC_API_URL is missing, and on the
 // live site when it points at localhost (which only exists on a laptop).
@@ -55,6 +57,12 @@ function pickApiUrl(): string {
 }
 
 const API_URL = pickApiUrl();
+
+// The free server sleeps after a quiet spell and takes ~50s to wake. Knock once
+// as soon as the site opens, so it's awake by the time anyone needs it.
+if (typeof window !== "undefined" && API_URL) {
+  fetch(`${API_URL}/health`, { cache: "no-store" }).catch(() => {});
+}
 
 // ---- stand-in flag: true while any endpoint on this screen answered with fake data ----
 // Tracked per endpoint, so a later call that works can't hide one that didn't.
@@ -112,7 +120,7 @@ const same = <T,>(raw: T) => raw;
 
 const post = (body: unknown, signal?: AbortSignal): RequestInit => ({
   method: "POST",
-  headers: { "Content-Type": "application/json" },
+  headers: { "Content-Type": "application/json", ...aiKeyHeaders() },
   body: JSON.stringify(body),
   signal,
 });
@@ -121,14 +129,35 @@ export const api = {
   profile: (description: string, language = "English") =>
     call<Profile, Profile>("/profile", post({ description, language }), same, () => fakeProfile(description)),
 
-  gaps: (profile: Profile) => call<Gap[], Gap[]>("/gaps", post(profile), same, () => fakeGaps(profile)),
+  // Example users get saved answers (lib/demo.ts): no Gemini call, no waiting on the server.
+  gaps: async (profile: Profile) => {
+    const saved = demoGaps(profile);
+    if (saved) {
+      await demoPause(`gaps:${profile.example}`, 3200);
+      mark("/gaps", false);
+      return saved;
+    }
+    return call<Gap[], Gap[]>("/gaps", post(profile), same, () => fakeGaps(profile));
+  },
 
-  forecast: (profile: Profile) =>
-    call<Forecast, Forecast>("/forecast", post(profile), same, () => fakeForecast(profile)),
+  forecast: async (profile: Profile) => {
+    const saved = demoForecast(profile);
+    if (saved) {
+      await demoPause(`forecast:${profile.example}`, 900);
+      mark("/forecast", false);
+      return saved;
+    }
+    return call<Forecast, Forecast>("/forecast", post(profile), same, () => fakeForecast(profile));
+  },
 
   // No stand-in here: a made-up payout would be a wrong money number. If the
   // policy can't be read, this throws and the Claim page asks the user to retry.
   claim: async (profile: Profile, item: string, repairCost: number, policy: File): Promise<ClaimResult> => {
+    const saved = demoClaim(profile, item, repairCost, policy);
+    if (saved) {
+      await demoPause(`claim:${profile.example}:${item}`, 4200);
+      return saved;
+    }
     if (!API_URL) throw new Error("No server configured (NEXT_PUBLIC_API_URL)");
     const form = new FormData();
     form.append("policy", policy);
@@ -136,7 +165,7 @@ export const api = {
     form.append("item", item);
     form.append("repair_cost", String(repairCost));
     form.append("language", profile.language ?? "English");
-    const res = await fetch(`${API_URL}/claim`, { method: "POST", body: form });
+    const res = await fetch(`${API_URL}/claim`, { method: "POST", body: form, headers: aiKeyHeaders() });
     if (!res.ok) throw new Error(`/claim returned ${res.status}`);
     return (await res.json()) as ClaimResult;
   },

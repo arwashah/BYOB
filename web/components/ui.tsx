@@ -8,6 +8,7 @@ import type { Severity } from "@/lib/types";
 import { useEffect, useState } from "react";
 import { clearOffline, useOffline } from "@/lib/api";
 import { useSavedProfile } from "@/lib/useProfile";
+import { setAiKey, useAiKey } from "@/lib/aiKey";
 import { IconClaim, IconForecast, IconGaps, IconPool, IconStart, Logo, Wordmark } from "./icons";
 
 export const APP_NAME = "BYOB";
@@ -350,5 +351,38 @@ export function NumberInput({
         if (Number.isFinite(n)) onValue(n);
       }}
     />
+  );
+}
+
+// Optional: visitors can use their own free Gemini key instead of the shared one.
+// Stored only in this browser (lib/aiKey.ts).
+export function AiKeyField() {
+  const saved = useAiKey();
+  const [open, setOpen] = useState(false);
+  const [value, setValue] = useState("");
+  if (!open) {
+    return (
+      <button type="button" onClick={() => { setValue(saved); setOpen(true); }} className="pressable text-[13px] font-medium text-ink-3 hover:text-brand">
+        {saved ? "Using your own Gemini key · change" : "Use your own Gemini API key"}
+      </button>
+    );
+  }
+  return (
+    <form
+      onSubmit={(e) => { e.preventDefault(); setAiKey(value); setOpen(false); }}
+      className="rise rounded-2xl border border-line bg-surface p-4"
+    >
+      <label htmlFor="ai-key" className={label}>Your Gemini API key</label>
+      <input id="ai-key" type="password" autoComplete="off" spellCheck={false} value={value} onChange={(e) => setValue(e.target.value)} placeholder="AIza…" className={input} />
+      <p className="mt-2 text-[13px] text-ink-3">
+        Free from{" "}
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">Google AI Studio</a>.
+        Kept only in this browser and sent with your AI requests; never saved on our server. Leave blank to use ours.
+      </p>
+      <div className="mt-3 flex gap-2">
+        <button type="submit" className={button}>Save</button>
+        <button type="button" onClick={() => setOpen(false)} className={buttonGhost}>Cancel</button>
+      </div>
+    </form>
   );
 }

@@ -1,0 +1,807 @@
+{
+  "maya": {
+    "forecast": {
+      "months": [
+        {
+          "label": "Nov",
+          "income": 3900,
+          "trend": 3900
+        },
+        {
+          "label": "Dec",
+          "income": 4100,
+          "trend": 4000
+        },
+        {
+          "label": "Jan",
+          "income": 4600,
+          "trend": 4200
+        },
+        {
+          "label": "Feb",
+          "income": 4900,
+          "trend": 4533
+        },
+        {
+          "label": "Mar",
+          "income": 5200,
+          "trend": 4900
+        },
+        {
+          "label": "Apr",
+          "income": 5600,
+          "trend": 5233
+        },
+        {
+          "label": "May",
+          "income": 5800,
+          "trend": 5533
+        },
+        {
+          "label": "Jun",
+          "income": 5400,
+          "trend": 5600
+        },
+        {
+          "label": "Jul",
+          "income": 5000,
+          "trend": 5400
+        },
+        {
+          "label": "Aug",
+          "income": 4800,
+          "trend": 5067
+        },
+        {
+          "label": "Sep",
+          "income": 5600,
+          "trend": 5133
+        },
+        {
+          "label": "Oct",
+          "income": 4800,
+          "trend": 5067
+        }
+      ],
+      "average": 4975,
+      "leanMonths": [
+        "Nov",
+        "Dec"
+      ],
+      "volatility": 0.11,
+      "timeOffMonthly": 199,
+      "repairFundMonthly": 354,
+      "totalMonthlySetAside": 553,
+      "equipment": [
+        {
+          "name": "Deck oven",
+          "score": 80,
+          "level": "high",
+          "reason": "6 years old, 2 repairs, your only one",
+          "monthlySetAside": 250
+        },
+        {
+          "name": "Walk-in fridge",
+          "score": 55,
+          "level": "medium",
+          "reason": "4 years old, 1 repair, your only one",
+          "monthlySetAside": 104
+        },
+        {
+          "name": "Stand mixer",
+          "score": 35,
+          "level": "low",
+          "reason": "3 years old, 0 repairs, your only one",
+          "monthlySetAside": 12
+        }
+      ],
+      "weeksCoveredBefore": 0.4,
+      "weeksCoveredAfter": 4.3,
+      "timeOffWeeks": 2.1
+    },
+    "gaps": [
+      {
+        "id": "equipment-oven",
+        "title": "Deck oven risk of failure",
+        "severity": "high",
+        "why": "Maya's deck oven is 6 years old, has needed 2 repairs, and is her only one, putting her solo bakery at risk.",
+        "fixes": [
+          "Set aside $250 a month in a dedicated repair fund",
+          "Arrange access to a shared kitchen or rental studio as a backup plan"
+        ],
+        "source": "Single point of failure equipment planning",
+        "sourceName": "BYOB guidance (general advice, not a government rule)",
+        "sourceUrl": null,
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "insurance",
+        "title": "Unclear business insurance coverage",
+        "severity": "high",
+        "why": "Maya indicated her insurance status is 'not_sure', which means her equipment and operations may be entirely unprotected.",
+        "fixes": [
+          "Check current home or business insurance policy to see if commercial equipment is excluded",
+          "Ask an advisor about adding equipment breakdown and disability coverage"
+        ],
+        "source": "Business equipment and disability protection",
+        "sourceName": "BYOB guidance (general advice, not a government rule)",
+        "sourceUrl": null,
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "time-off",
+        "title": "Lack of paid time off and sick pay",
+        "severity": "high",
+        "why": "As a self-employed person in Toronto, Maya does not automatically receive the 4% vacation pay or paid sick days Ontario employees receive.",
+        "fixes": [
+          "Set aside $199 every month (4% of average income) into a vacation and sick account",
+          "Plan for 2 weeks of annual rest into your scheduling"
+        ],
+        "source": "Ontario ESA: 4% vacation pay",
+        "sourceName": "Ontario: Your guide to the Employment Standards Act",
+        "sourceUrl": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation",
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "health",
+        "title": "No health or dental coverage",
+        "severity": "medium",
+        "why": "Maya does not have a health plan (hasHealthPlan is false) and lacks access to regular employee benefit schemes.",
+        "fixes": [
+          "Check if family income qualifies for the Canadian Dental Care Plan (CDCP)",
+          "Look into joining group health plans through a local chamber of commerce or industry association"
+        ],
+        "source": "Health and dental coverage options",
+        "sourceName": "Canada.ca: Canadian Dental Care Plan, do you qualify",
+        "sourceUrl": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/qualify.html",
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "cpp",
+        "title": "Double CPP tax obligation",
+        "severity": "medium",
+        "why": "Operating as a solo bakery in Toronto, Maya must pay both the employer and employee portions of CPP at tax time.",
+        "fixes": [
+          "Calculate total estimated annual CPP taxes based on average net earnings",
+          "Set aside tax funds monthly so there are no surprises at tax time"
+        ],
+        "source": "CPP self-employment contributions",
+        "sourceName": "Canada Revenue Agency: CPP for self-employed workers",
+        "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/tax/canada-pension-plan-cpp-employment-insurance-ei-rulings/cpp-ei-explained/employees-self-employed-workers-responsibilities-benefits-entitlements.html",
+        "checkedOn": "2026-10-17"
+      }
+    ],
+    "claims": {
+      "Deck oven": {
+        "status": "partial",
+        "summary": "Your deck oven breakdown is covered, but only partly. Because the oven is 6 years old, the policy pays 70% of the $6,000 replacement, capped at $4,000, minus the $500 deductible. Lost income while it's out is not covered.",
+        "covered": [
+          "Oven repair or replacement after a sudden breakdown (heating element, motor, thermostat or control board)"
+        ],
+        "notCovered": [
+          "Lost income while the oven is out (Business Interruption not purchased)",
+          "Spoiled stock caused by the breakdown (Spoilage not purchased)",
+          "Renting a temporary oven or kitchen (Rental Equipment not purchased)"
+        ],
+        "documents": [
+          "Signed Proof of Loss form",
+          "Repair estimate or replacement quote from a licensed technician",
+          "Technician's report on the cause of failure",
+          "Proof of purchase date (invoice or receipt)",
+          "Maintenance records for the last 12 months",
+          "Photos of the damage and serial number plate"
+        ],
+        "insurerPays": 3500,
+        "uncovered": 2500,
+        "source": "Section 2: \"Age rule: equipment older than 5 years is paid at 70% of the repair or replacement cost.\"",
+        "sourceClauses": [
+          {
+            "section": "2. Equipment Breakdown Coverage",
+            "quote": "Age rule: equipment older than 5 years is paid at 70% of the repair or replacement cost."
+          },
+          {
+            "section": "2. Equipment Breakdown Coverage",
+            "quote": "Limit: we pay at most $4,000 for any one breakdown."
+          },
+          {
+            "section": "3. NOT Covered",
+            "quote": "Lost income while equipment is being repaired or replaced (Business Interruption was not purchased)."
+          }
+        ],
+        "calculation": [
+          {
+            "label": "Replacement cost",
+            "amount": 6000
+          },
+          {
+            "label": "Age rule: 6 years old, paid at 70%",
+            "amount": 4200
+          },
+          {
+            "label": "Capped at the $4,000 breakdown limit",
+            "amount": 4000
+          },
+          {
+            "label": "Less the $500 deductible",
+            "amount": 3500
+          }
+        ],
+        "deadline": "Notify the insurer in writing within 30 days of the breakdown.",
+        "draft": "To: Maple Mutual Small Business Insurance, Claims Department\nRe: Equipment Breakdown claim, Policy BSP-2025-0417\n\nI am writing to notify you of an equipment breakdown at Maya's Bakery, 142 Dundas Street West, Toronto. On [date], our insured deck oven (Bakemaster DX-3, purchased June 2020) stopped heating and could not be repaired. A licensed technician has quoted $6,000 for replacement.\n\nUnder Section 2 of the policy (Equipment Breakdown Coverage), I am requesting payment for the replacement. I understand that, as the oven is over 5 years old, settlement is 70% of cost, subject to the $4,000 limit and the $500 deductible.\n\nEnclosed: signed Proof of Loss form, technician's quote and report, original purchase invoice, maintenance records for the last 12 months, and photos of the oven and serial plate.\n\nPlease contact me at [phone/email] with any questions.\n\nSincerely,\nMaya Rahman"
+      },
+      "Stand mixer": {
+        "status": "not_covered",
+        "summary": "The claim for the stand mixer is not covered under this policy. The only insured equipment listed under the policy is the Deck oven (Bakemaster DX-3). Therefore, no payment can be made for repairing or replacing the stand mixer.",
+        "covered": [],
+        "notCovered": [
+          "Stand mixer (not an insured equipment)",
+          "Lost income while equipment is being repaired or replaced",
+          "Spoiled stock caused by a breakdown",
+          "Rental of a temporary oven or kitchen",
+          "Wear and tear, or breakdown caused by poor maintenance",
+          "Any cost above the $4,000 limit"
+        ],
+        "documents": [
+          "Signed Proof of Loss form",
+          "Repair estimate or replacement quote from a licensed technician",
+          "Technician's report on the cause of failure",
+          "Proof of purchase date (invoice or receipt)",
+          "Maintenance records for the last 12 months",
+          "Photos of the damage and serial number plate"
+        ],
+        "insurerPays": 0,
+        "uncovered": 1200,
+        "draft": "To: Maple Mutual Small Business Insurance, Claims Department\nRe: Equipment Breakdown Coverage claim, Policy BSP-2025-0417\n\nOn [date], my Stand mixer broke down at Maya's Bakery, 142 Dundas Street West, Toronto, ON. The total cost to repair or replace the equipment is $1,200.\n\nAccording to Section 2 (Equipment Breakdown Coverage) of policy BSP-2025-0417, I am requesting coverage for this equipment breakdown.\n\nEnclosed: Signed Proof of Loss form, Repair estimate or replacement quote from a licensed technician, Technician's report on the cause of failure, Proof of purchase date (invoice or receipt), Maintenance records for the last 12 months, and Photos of the damage and serial number plate.\n\nPlease contact me at [phone/email] with any questions.\n\nSincerely,\nMaya\nMaya's Bakery",
+        "source": "1. Your Policy: \"Insured equipment Deck oven (Bakemaster DX-3), purchased June 2020, replacement value $6,000\"",
+        "sourceClauses": [
+          {
+            "section": "1. Your Policy",
+            "quote": "Insured equipment Deck oven (Bakemaster DX-3), purchased June 2020, replacement value $6,000"
+          },
+          {
+            "section": "2. Equipment Breakdown Coverage",
+            "quote": "Covered: sudden, accidental failure of insured equipment, such as a failed heating element, motor, thermostat or control board, or electrical damage."
+          }
+        ],
+        "calculation": [
+          {
+            "label": "Replacement cost of unlisted equipment (Stand mixer)",
+            "amount": 1200
+          },
+          {
+            "label": "Coverage adjustment for non-insured item",
+            "amount": 0
+          }
+        ],
+        "deadline": "within 30 days"
+      },
+      "Walk-in fridge": {
+        "status": "not_covered",
+        "summary": "The claim for the walk-in fridge is not covered because it is not listed as insured equipment under the policy. The only insured equipment under Policy BSP-2025-0417 is the Deck oven (Bakemaster DX-3). Consequently, no payment can be made for repairing or replacing the walk-in fridge.",
+        "covered": [],
+        "notCovered": [
+          "Walk-in fridge repair or replacement",
+          "Lost income while equipment is being repaired or replaced",
+          "Spoiled stock caused by a breakdown",
+          "Rental of a temporary oven or kitchen",
+          "Wear and tear, or breakdown caused by poor maintenance",
+          "Any cost above the $4,000 limit"
+        ],
+        "documents": [
+          "Signed Proof of Loss form",
+          "Repair estimate or replacement quote from a licensed technician",
+          "Technician's report on the cause of failure",
+          "Proof of purchase date (invoice or receipt)",
+          "Maintenance records for the last 12 months",
+          "Photos of the damage and serial number plate"
+        ],
+        "insurerPays": 0,
+        "uncovered": 5000,
+        "draft": "To: Maple Mutual Small Business Insurance, Claims Department\nRe: Equipment Breakdown Coverage claim, Policy BSP-2025-0417\n\nMy Walk-in fridge broke down on [date] at Maya's Bakery, 142 Dundas Street West, Toronto, ON. The estimated cost for repair or replacement is $5,000.\n\nI am submitting this claim under Section 2 (Equipment Breakdown Coverage) of policy BSP-2025-0417 and expect a payout based on the policy provisions.\n\nEnclosed: Signed Proof of Loss form, Repair estimate or replacement quote from a licensed technician, Technician's report on the cause of failure, Proof of purchase date (invoice or receipt), Maintenance records for the last 12 months, and Photos of the damage and serial number plate.\n\nPlease contact me at [phone/email] with any questions.\n\nSincerely,\nMaya\nMaya's Bakery",
+        "source": "1. Your Policy: \"Insured equipment Deck oven (Bakemaster DX-3), purchased June 2020, replacement value $6,000\"",
+        "sourceClauses": [
+          {
+            "section": "1. Your Policy",
+            "quote": "Insured equipment Deck oven (Bakemaster DX-3), purchased June 2020, replacement value $6,000"
+          },
+          {
+            "section": "2. Equipment Breakdown Coverage",
+            "quote": "Covered: sudden, accidental failure of insured equipment, such as a failed heating element, motor, thermostat or control board, or electrical damage."
+          }
+        ],
+        "calculation": [
+          {
+            "label": "Repair/replacement cost of Walk-in fridge",
+            "amount": 5000
+          },
+          {
+            "label": "Coverage adjustment (Equipment not listed as insured equipment)",
+            "amount": 0
+          }
+        ],
+        "deadline": "30 days"
+      }
+    }
+  },
+  "dev": {
+    "forecast": {
+      "months": [
+        {
+          "label": "Nov",
+          "income": 1200,
+          "trend": 1200
+        },
+        {
+          "label": "Dec",
+          "income": 1000,
+          "trend": 1100
+        },
+        {
+          "label": "Jan",
+          "income": 1800,
+          "trend": 1333
+        },
+        {
+          "label": "Feb",
+          "income": 3200,
+          "trend": 2000
+        },
+        {
+          "label": "Mar",
+          "income": 5800,
+          "trend": 3600
+        },
+        {
+          "label": "Apr",
+          "income": 7200,
+          "trend": 5400
+        },
+        {
+          "label": "May",
+          "income": 6900,
+          "trend": 6633
+        },
+        {
+          "label": "Jun",
+          "income": 7400,
+          "trend": 7167
+        },
+        {
+          "label": "Jul",
+          "income": 6200,
+          "trend": 6833
+        },
+        {
+          "label": "Aug",
+          "income": 4300,
+          "trend": 5967
+        },
+        {
+          "label": "Sep",
+          "income": 1800,
+          "trend": 4100
+        },
+        {
+          "label": "Oct",
+          "income": 1200,
+          "trend": 2433
+        }
+      ],
+      "average": 4000,
+      "leanMonths": [
+        "Nov",
+        "Dec",
+        "Jan",
+        "Feb",
+        "Sep",
+        "Oct"
+      ],
+      "volatility": 0.62,
+      "timeOffMonthly": 160,
+      "repairFundMonthly": 125,
+      "totalMonthlySetAside": 285,
+      "equipment": [
+        {
+          "name": "Lens kit",
+          "score": 45,
+          "level": "medium",
+          "reason": "5 years old, 0 repairs, your only one",
+          "monthlySetAside": 125
+        },
+        {
+          "name": "Camera body",
+          "score": 35,
+          "level": "low",
+          "reason": "4 years old, 1 repair, you have a backup",
+          "monthlySetAside": 36
+        },
+        {
+          "name": "Editing laptop",
+          "score": 35,
+          "level": "low",
+          "reason": "3 years old, 0 repairs, your only one",
+          "monthlySetAside": 29
+        }
+      ],
+      "weeksCoveredBefore": 1.3,
+      "weeksCoveredAfter": 5.5,
+      "timeOffWeeks": 2.1
+    },
+    "gaps": [
+      {
+        "id": "ei",
+        "title": "EI Special Benefits for Parental Leave",
+        "severity": "high",
+        "why": "Dev is expecting a baby and is not registered for EI special benefits, which have a mandatory 12-month waiting period before benefits can be claimed.",
+        "fixes": [
+          "Register for EI special benefits with Service Canada as soon as possible to start the 12-month waiting period.",
+          "Track net self-employment income to ensure meeting the annual minimum earning threshold required by Service Canada.",
+          "Budget for paying EI premiums on net self-employment income once benefits are claimed."
+        ],
+        "source": "EI special benefits for self-employed people",
+        "sourceName": "Canada.ca: EI special benefits for self-employed people",
+        "sourceUrl": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/self-employed-special-benefits.html",
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "time-off",
+        "title": "Paid Vacation and Sick Time",
+        "severity": "high",
+        "why": "Dev is self-employed as a freelance photographer in Mississauga and does not receive employer-funded vacation or sick pay.",
+        "fixes": [
+          "Set aside 4% of every payment to match standard employee vacation pay.",
+          "Save $160 per month into a dedicated time-off fund.",
+          "Plan annual time off around seasonal low-income months like November and December."
+        ],
+        "source": "Ontario ESA: 4% vacation pay",
+        "sourceName": "Ontario: Your guide to the Employment Standards Act",
+        "sourceUrl": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation",
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "health",
+        "title": "Health and Dental Coverage",
+        "severity": "medium",
+        "why": "Dev currently has no health plan (hasHealthPlan is false) as a self-employed worker.",
+        "fixes": [
+          "Check eligibility for the Canadian Dental Care Plan (CDCP) if adjusted family net income is under $90,000.",
+          "Explore joining a group health plan through a local chamber of commerce or industry association."
+        ],
+        "source": "Canadian Dental Care Plan & group health plans",
+        "sourceName": "Canada.ca: Canadian Dental Care Plan, do you qualify",
+        "sourceUrl": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/qualify.html",
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "equipment-lens-kit",
+        "title": "Backup Plan for Critical Equipment",
+        "severity": "medium",
+        "why": "Dev's $6,000 Lens kit is 5 years old and is their only one, creating a single point of failure.",
+        "fixes": [
+          "Set aside $125 per month into a repair and replacement fund toward the total monthly equipment set aside.",
+          "Identify local camera rental options or shared gear arrangements to use as immediate backup."
+        ],
+        "source": "Equipment risk & single points of failure",
+        "sourceName": "BYOB guidance (general advice, not a government rule)",
+        "sourceUrl": null,
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "cpp",
+        "title": "CPP Contributions",
+        "severity": "medium",
+        "why": "Dev earns self-employment income ranging from $1,000 to $7,400 monthly and must cover both the employer and employee portions of CPP.",
+        "fixes": [
+          "Calculate total CPP owing on net self-employment income during tax prep.",
+          "Set aside a percentage of monthly earnings into a tax account during high-income months like June ($7,400)."
+        ],
+        "source": "CPP self-employed contributions",
+        "sourceName": "Canada Revenue Agency: CPP for self-employed workers",
+        "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/tax/canada-pension-plan-cpp-employment-insurance-ei-rulings/cpp-ei-explained/employees-self-employed-workers-responsibilities-benefits-entitlements.html",
+        "checkedOn": "2026-10-17"
+      }
+    ],
+    "claims": {
+      "Camera body": {
+        "status": "not_covered",
+        "summary": "The claim for the Camera body is not covered under this policy. The policy is specifically a Bakery Business Package for Maya's Bakery covering a Deck oven, so the camera body is not listed as insured equipment.",
+        "covered": [],
+        "notCovered": [
+          "Camera body",
+          "Lost income while equipment is being repaired or replaced"
+        ],
+        "documents": [
+          "Signed Proof of Loss form",
+          "Repair estimate or replacement quote from a licensed technician",
+          "Technician's report on the cause of failure",
+          "Proof of purchase date (invoice or receipt)",
+          "Maintenance records for the last 12 months",
+          "Photos of the damage and serial number plate"
+        ],
+        "insurerPays": 0,
+        "uncovered": 3500,
+        "draft": "To: Maple Mutual Small Business Insurance, Claims Department\nRe: Equipment Breakdown Coverage claim, Policy BSP-2025-0417\n\nI am writing to report a breakdown of my Camera body on [date] in Mississauga. The cost to repair or replace the equipment is $3,500.\n\nUnder Section 2 (Equipment Breakdown Coverage), I am requesting coverage for this loss.\n\nEnclosed: Signed Proof of Loss form, repair estimate or replacement quote from a licensed technician, technician's report on the cause of failure, proof of purchase date (invoice or receipt), maintenance records for the last 12 months, and photos of the damage and serial number plate.\n\nPlease contact me at [phone/email] with any questions.\n\nSincerely,\nDev\nFreelance photographer",
+        "source": "1. Your Policy: \"Insured equipment: Deck oven (Bakemaster DX-3), purchased June 2020, replacement value $6,000\"",
+        "sourceClauses": [
+          {
+            "section": "1. Your Policy",
+            "quote": "Insured equipment: Deck oven (Bakemaster DX-3), purchased June 2020, replacement value $6,000"
+          }
+        ],
+        "calculation": [
+          {
+            "label": "Replacement cost",
+            "amount": 3500
+          },
+          {
+            "label": "Coverage limit / Excluded equipment effect",
+            "amount": 0
+          }
+        ],
+        "deadline": "within 30 days"
+      },
+      "Lens kit": {
+        "status": "not_covered",
+        "summary": "The claim for the Lens kit is not covered because the policy only insures Maya's Bakery and its specified Deck oven (Bakemaster DX-3). Photography equipment belonging to Dev is not listed or covered under this policy.",
+        "covered": [],
+        "notCovered": [
+          "Lens kit breakdown",
+          "Lost income while equipment is being repaired or replaced",
+          "Spoiled stock caused by a breakdown",
+          "Rental of a temporary oven or kitchen",
+          "Wear and tear, or breakdown caused by poor maintenance",
+          "Any cost above the $4,000 limit"
+        ],
+        "documents": [
+          "Signed Proof of Loss form",
+          "Repair estimate or replacement quote from a licensed technician",
+          "Technician's report on the cause of failure",
+          "Proof of purchase date (invoice or receipt)",
+          "Maintenance records for the last 12 months",
+          "Photos of the damage and serial number plate"
+        ],
+        "insurerPays": 0,
+        "uncovered": 6000,
+        "draft": "To: Maple Mutual Small Business Insurance, Claims Department\nRe: Equipment Breakdown Coverage claim, Policy BSP-2025-0417\n\nI am submitting a claim for my Lens kit which experienced a breakdown on [date] in Mississauga. The total repair or replacement cost is estimated at $6,000.\n\nI am requesting coverage under Section 2 (Equipment Breakdown Coverage) of Policy BSP-2025-0417 for the breakdown of this equipment.\n\nEnclosed: Signed Proof of Loss form, repair estimate or replacement quote from a licensed technician, technician's report on the cause of failure, proof of purchase date, maintenance records for the last 12 months, and photos of the damage and serial number plate.\n\nPlease contact me at [phone/email] with any questions.\n\nSincerely,\nDev\nFreelance Photographer",
+        "source": "1. Your Policy: \"Insured equipment Deck oven (Bakemaster DX-3), purchased June 2020, replacement value $6,000\"",
+        "sourceClauses": [
+          {
+            "section": "1. Your Policy",
+            "quote": "Insured equipment Deck oven (Bakemaster DX-3), purchased June 2020, replacement value $6,000"
+          }
+        ],
+        "calculation": [
+          {
+            "label": "Replacement cost",
+            "amount": 6000
+          },
+          {
+            "label": "Coverage for unlisted equipment (Lens kit)",
+            "amount": 0
+          }
+        ],
+        "deadline": "30 days"
+      },
+      "Editing laptop": {
+        "status": "not_covered",
+        "summary": "The claim for the Editing laptop breakdown is not covered under this policy. The policy specifically covers only the scheduled Insured equipment, which is a Deck oven (Bakemaster DX-3), for Maya's Bakery. Therefore, no reimbursement can be provided for unlisted equipment.",
+        "covered": [],
+        "notCovered": [
+          "Editing laptop breakdown",
+          "Unlisted equipment",
+          "Lost income while equipment is being repaired or replaced"
+        ],
+        "documents": [
+          "Signed Proof of Loss form",
+          "Repair estimate or replacement quote from a licensed technician",
+          "Technician's report on the cause of failure",
+          "Proof of purchase date (invoice or receipt)",
+          "Maintenance records for the last 12 months",
+          "Photos of the damage and serial number plate"
+        ],
+        "insurerPays": 0,
+        "uncovered": 2800,
+        "draft": "To: Maple Mutual Small Business Insurance, Claims Department\nRe: Equipment Breakdown Coverage claim, Policy BSP-2025-0417\n\nOn [date], my Editing laptop suffered a breakdown in Mississauga, costing $2,800 to repair or replace.\n\nUnder Section 2 Equipment Breakdown Coverage, I am submitting this claim for breakdown coverage.\n\nEnclosed: Signed Proof of Loss form, Repair estimate or replacement quote from a licensed technician, Technician's report on the cause of failure, Proof of purchase date (invoice or receipt), Maintenance records for the last 12 months, and Photos of the damage and serial number plate.\n\nPlease contact me at [phone/email] with any questions.\n\nSincerely,\nDev\nFreelance photographer",
+        "source": "1. Your Policy: \"Insured equipment: Deck oven (Bakemaster DX-3), purchased June 2020, replacement value $6,000\"",
+        "sourceClauses": [
+          {
+            "section": "1. Your Policy",
+            "quote": "Insured equipment: Deck oven (Bakemaster DX-3), purchased June 2020, replacement value $6,000"
+          },
+          {
+            "section": "2. Equipment Breakdown Coverage",
+            "quote": "Covered: sudden, accidental failure of insured equipment, such as a failed heating element, motor, thermostat or control board, or electrical damage."
+          }
+        ],
+        "calculation": [
+          {
+            "label": "Replacement cost of unlisted equipment",
+            "amount": 2800
+          },
+          {
+            "label": "Coverage adjustment for non-insured equipment",
+            "amount": 0
+          }
+        ],
+        "deadline": "30 days"
+      }
+    }
+  },
+  "priya": {
+    "forecast": {
+      "months": [
+        {
+          "label": "Nov",
+          "income": 2900,
+          "trend": 2900
+        },
+        {
+          "label": "Dec",
+          "income": 2700,
+          "trend": 2800
+        },
+        {
+          "label": "Jan",
+          "income": 3000,
+          "trend": 2867
+        },
+        {
+          "label": "Feb",
+          "income": 3100,
+          "trend": 2933
+        },
+        {
+          "label": "Mar",
+          "income": 3200,
+          "trend": 3100
+        },
+        {
+          "label": "Apr",
+          "income": 3300,
+          "trend": 3200
+        },
+        {
+          "label": "May",
+          "income": 3400,
+          "trend": 3300
+        },
+        {
+          "label": "Jun",
+          "income": 3200,
+          "trend": 3300
+        },
+        {
+          "label": "Jul",
+          "income": 3100,
+          "trend": 3233
+        },
+        {
+          "label": "Aug",
+          "income": 3200,
+          "trend": 3167
+        },
+        {
+          "label": "Sep",
+          "income": 3300,
+          "trend": 3200
+        },
+        {
+          "label": "Oct",
+          "income": 3600,
+          "trend": 3367
+        }
+      ],
+      "average": 3167,
+      "leanMonths": [],
+      "volatility": 0.07,
+      "timeOffMonthly": 127,
+      "repairFundMonthly": 625,
+      "totalMonthlySetAside": 752,
+      "equipment": [
+        {
+          "name": "Car",
+          "score": 100,
+          "level": "high",
+          "reason": "9 years old, 3 repairs, your only one",
+          "monthlySetAside": 625
+        },
+        {
+          "name": "Phone",
+          "score": 30,
+          "level": "low",
+          "reason": "2 years old, 0 repairs, your only one",
+          "monthlySetAside": 9
+        }
+      ],
+      "weeksCoveredBefore": 0.4,
+      "weeksCoveredAfter": 5.2,
+      "timeOffWeeks": 2.1
+    },
+    "gaps": [
+      {
+        "id": "equipment-car",
+        "title": "Single point of failure: Car",
+        "severity": "high",
+        "why": "Priya's 9-year-old car has had 3 repairs and is her only car for delivery work, with a replacement cost of $15,000.",
+        "fixes": [
+          "Save $625 monthly toward the car repair and replacement fund.",
+          "Identify a backup rental or vehicle-sharing option in Scarborough in case of sudden breakdown."
+        ],
+        "source": "BYOB equipment rules: single point of failure",
+        "sourceName": "BYOB guidance (general advice, not a government rule)",
+        "sourceUrl": null,
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "insurance",
+        "title": "No disability or commercial coverage",
+        "severity": "high",
+        "why": "Priya currently operates as a delivery courier with no disability or business insurance set up.",
+        "fixes": [
+          "Explore disability insurance options to replace income if unable to work due to injury or illness.",
+          "Check if WSIB optional insurance applies to cover workplace injuries."
+        ],
+        "source": "BYOB insurance rules and WSIB optional coverage",
+        "sourceName": "BYOB guidance (general advice, not a government rule)",
+        "sourceUrl": null,
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "time-off",
+        "title": "No paid vacation or sick days",
+        "severity": "high",
+        "why": "As a self-employed courier earning an average of $3,167 monthly, Priya receives no employer-paid vacation or sick days under Ontario ESA rules.",
+        "fixes": [
+          "Set aside 4% of every payment ($127 monthly) into a dedicated time-off fund.",
+          "Build a reserve to cover 2.1 weeks of annual time off."
+        ],
+        "source": "Ontario ESA: 4% vacation pay",
+        "sourceName": "Ontario: Your guide to the Employment Standards Act",
+        "sourceUrl": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/vacation",
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "health",
+        "title": "Missing health and dental plan",
+        "severity": "medium",
+        "why": "Priya does not have a health plan to cover medical or dental expenses.",
+        "fixes": [
+          "Check eligibility for the Canadian Dental Care Plan (CDCP) based on family net income under $90,000.",
+          "Look into group health plans available through local chambers of commerce or courier industry associations."
+        ],
+        "source": "Canadian Dental Care Plan & Group Plans",
+        "sourceName": "Canada.ca: Canadian Dental Care Plan, do you qualify",
+        "sourceUrl": "https://www.canada.ca/en/services/benefits/dental/dental-care-plan/qualify.html",
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "cpp",
+        "title": "Double CPP contributions at tax time",
+        "severity": "medium",
+        "why": "Priya earns an average of $3,167 per month from self-employment income and must pay both employer and employee portions of CPP.",
+        "fixes": [
+          "Set aside tax money each month out of income to cover the full CPP contribution at tax time."
+        ],
+        "source": "CPP self-employed requirements",
+        "sourceName": "Canada Revenue Agency: CPP for self-employed workers",
+        "sourceUrl": "https://www.canada.ca/en/revenue-agency/services/tax/canada-pension-plan-cpp-employment-insurance-ei-rulings/cpp-ei-explained/employees-self-employed-workers-responsibilities-benefits-entitlements.html",
+        "checkedOn": "2026-10-17"
+      },
+      {
+        "id": "ei",
+        "title": "EI special benefits not registered",
+        "severity": "low",
+        "why": "Priya is not registered for EI special benefits and currently has no upcoming life events listed.",
+        "fixes": [
+          "Evaluate if maternity, parental, or sickness benefits will be needed in the next 1-2 years.",
+          "Register with Service Canada if protection is desired, keeping in mind the mandatory 12-month waiting period before claiming."
+        ],
+        "source": "EI special benefits for self-employed people",
+        "sourceName": "Canada.ca: EI special benefits for self-employed people",
+        "sourceUrl": "https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/reports/self-employed-special-benefits.html",
+        "checkedOn": "2026-10-17"
+      }
+    ],
+    "claims": {}
+  }
+}
